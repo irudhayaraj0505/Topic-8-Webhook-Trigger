@@ -1,0 +1,82 @@
+{
+  "name": "Topic 8: Webhook Trigger",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "contact-form",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "52b1f559-719a-4853-8f4d-9c637c6ed6dc",
+      "name": "Webhook",
+      "webhookId": "9d9a8bff-2876-4b3c-95a7-2c1bc5f8663c"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "97486994-1e10-4e0c-bbfb-1e4fb49a537c",
+              "name": "customerName",
+              "value": "={{ $json.body[0].customerName }}",
+              "type": "string"
+            },
+            {
+              "id": "6cd4d7f0-3b4e-4d1f-9ff1-e6c3d5d8f557",
+              "name": "customerEmail",
+              "value": "={{ $json.body[0].customerEmail }}",
+              "type": "string"
+            },
+            {
+              "id": "2885e192-5872-4497-a390-0838db36f383",
+              "name": "customerMessage",
+              "value": "={{ $json.body[0].customerMessage }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "68750ab1-e075-4519-956f-4a58c0b7adb9",
+      "name": "node to process webhook data"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "node to process webhook data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e5c522c5-9eed-4e98-9e63-1bebb1d0b880",
+  "meta": {
+    "instanceId": "b96f0e70292a37bb180cf0489f6da52f4eb70fee9496c5ee4f6270b20c4c8da3"
+  },
+  "nodeGroups": [],
+  "id": "0D5OtzHazJfsjUyS",
+  "tags": []
+}
